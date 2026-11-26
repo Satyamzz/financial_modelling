@@ -1,0 +1,22 @@
+{
+  "dataset": "FI-2010",
+  "subset": "NoAuction, Z-score, anchored CV fold 1",
+  "train_source": "BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Training/Train_Dst_NoAuction_ZScore_CF_1.txt",
+  "test_source": "BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Testing/Test_Dst_NoAuction_ZScore_CF_1.txt",
+  "training_protocol": "first 85% of official training fold fit; remaining 15% validation for SINDy lambda; official test evaluated once",
+  "target": "next-sample signed mid-price change",
+  "score_note": "QLIKE is not applicable to signed mid-price changes; DM tests compare squared forecast errors using Newey-West HAC lag 20.",
+  "selected_sindy_lambda": 0.008858667904100823,
+  "n_train": 39511,
+  "n_fit": 33584,
+  "n_validation": 5927,
+  "n_test": 38396,
+  "moving_sample_share_test": 0.25880300031253256,
+  "artifacts": [
+    "model_comparison.csv",
+    "model_predictions.csv",
+    "figures/ofi_model_comparison.png",
+    "figures/ofi_cumulative_loss_advantage.png",
+    "figures/ofi_forecast_trace.png"
+  ]
+}

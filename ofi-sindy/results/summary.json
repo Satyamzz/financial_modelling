@@ -1,0 +1,48 @@
+{
+  "dataset": "FI-2010",
+  "subset": "NoAuction, Z-score normalization, anchored CV fold 1",
+  "ofi_definition": "Cont-style best-quote OFI proxy computed from normalized snapshots",
+  "timing": "sample/event order; normalized release is not used to claim wall-clock seconds",
+  "split": "85/15 chronological split within official training fold for train/validation; official test fold evaluated once",
+  "results": [
+    {
+      "training_source": "BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Training/Train_Dst_NoAuction_ZScore_CF_1.txt",
+      "test_source": "BenchmarkDatasets/NoAuction/1.NoAuction_Zscore/NoAuction_Zscore_Testing/Test_Dst_NoAuction_ZScore_CF_1.txt",
+      "layout": "features-by-observations; first 40 rows treated as LOB fields",
+      "test_layout": "features-by-observations; first 40 rows treated as LOB fields",
+      "n_train_samples": 39511,
+      "train": 33584,
+      "validation": 5927,
+      "n_test_samples": 38396,
+      "lambda": 0.008858667904100823,
+      "sindy_test": {
+        "rmse": 0.014092602259419244,
+        "mae": 0.00031989344319720785,
+        "direction_accuracy_including_stationary": 0.7411969996874674,
+        "direction_accuracy_on_moving_samples": 0.0,
+        "moving_sample_share": 0.25880300031253256
+      },
+      "linear_ofi_test": {
+        "rmse": 0.01409269866468991,
+        "mae": 0.000353220131841831,
+        "direction_accuracy_including_stationary": 0.11391811647046568,
+        "direction_accuracy_on_moving_samples": 0.4401730904699607,
+        "moving_sample_share": 0.25880300031253256
+      },
+      "zero_change_test": {
+        "rmse": 0.014092602259419244,
+        "mae": 0.00031989344319720785,
+        "direction_accuracy_including_stationary": 0.7411969996874674,
+        "direction_accuracy_on_moving_samples": 0.0,
+        "moving_sample_share": 0.25880300031253256
+      },
+      "test_change_std": 0.014092584653999271,
+      "test_change_abs_p95": 0.0010218650000000107,
+      "selected_nonzero_terms": 0,
+      "median_spread": -3.2370000000003785e-05,
+      "ofi_std": 0.6030733077372277,
+      "test_median_spread": -3.5959999999946035e-05,
+      "test_ofi_std": 0.4237610143749762
+    }
+  ]
+}
