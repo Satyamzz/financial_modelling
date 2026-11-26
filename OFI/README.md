@@ -1,5 +1,9 @@
 # SINDy on Order Flow Imbalance (OFI)
 
+This is the OFI companion project in the top-level `OFI/` directory. The
+shared pinned Python environment and dependency file are in the repository
+root; the volatility project and reusable SINDy core are in `vol/`.
+
 This companion experiment applies the project's discrete-time SINDy approach to the FI-2010 limit-order-book benchmark. It asks whether best-quote order-flow imbalance (OFI) helps explain the next sampled mid-price movement, and compares the sparse model with an OFI-only linear baseline.
 
 ## Data and comparability
@@ -10,17 +14,17 @@ The official Etsin record lists the dataset as Open and CC BY 4.0: <https://etsi
 
 ## Run
 
-Download the public ZIP from the Etsin record's **Data** tab and place it at `data/raw/fi2010.zip`; extract it under `data/raw/fi2010/`. Then run from the repo root:
+Download the public ZIP from the Etsin record's **Data** tab and place it at `OFI/data/raw/fi2010.zip`; extract it under `OFI/data/raw/fi2010/`. Then run from the repository root:
 
 ```powershell
-.venv\Scripts\python ofi-sindy\run_ofi_sindy.py
+.venv\Scripts\python OFI\run_ofi_sindy.py
 ```
 
-The downloaded Etsin package wraps a second ZIP. The inner archive is stored as `data/raw/benchmark_datasets.zip`; its full contents expand to roughly 31.8 GB, so this run reads only the **NoAuction / Z-score / anchored CV fold 1** train/test pair without extracting the full benchmark. FI-2010's text files are feature-major (LOB features then labels); the script uses the first 40 features and the documented per-level ordering (ask price, ask size, bid price, bid size). It fits on the official training fold, reserves its final 15% for threshold selection, and evaluates once on the corresponding official test fold.
+The downloaded Etsin package wraps a second ZIP. The inner archive is stored as `OFI/data/raw/benchmark_datasets.zip`; its full contents expand to roughly 31.8 GB, so this run reads only the **NoAuction / Z-score / anchored CV fold 1** train/test pair without extracting the full benchmark. FI-2010's text files are feature-major (LOB features then labels); the script uses the first 40 features and the documented per-level ordering (ask price, ask size, bid price, bid size). It fits on the official training fold, reserves its final 15% for threshold selection, and evaluates once on the corresponding official test fold.
 
 Because the public feature release is normalized and does not expose exchange message types or usable timestamps in the selected matrices, the feature is a **best-quote OFI proxy**, and this experiment does not claim seconds-level timing or exact share quantities.
 
-Outputs go to `ofi-sindy/results/`: `summary.json`, `equations.csv`, and `predictions.csv`.
+Outputs go to `OFI/results/`: `summary.json`, `equations.csv`, and `predictions.csv`.
 
 ## Model comparison and figures
 
@@ -28,11 +32,11 @@ To compare SINDy with machine-learning methods and the existing linear OFI and
 zero-change baselines on the same official test fold, run:
 
 ```powershell
-.venv\Scripts\python.exe ofi-sindy\compare_ofi.py
+.venv\Scripts\python.exe OFI\compare_ofi.py
 ```
 
 This writes `model_comparison.csv`, aligned test forecasts in
-`model_predictions.csv`, and three figures under `results/figures/`. It reports
+`model_predictions.csv`, and three figures under `OFI/results/figures/`. It reports
 RMSE, MAE, out-of-sample R-squared, RMSE skill against a training-mean forecast,
 and direction accuracy only on samples where the mid-price actually moves.
 Diebold-Mariano comparisons use squared-error loss with Newey-West HAC lag 20;

@@ -10,11 +10,11 @@ import numpy as np
 import pandas as pd
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 RAW = HERE / "data" / "raw"
 OUT = HERE / "results"
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "vol" / "src"))
 from sindy_core import stlsq  # noqa: E402
 
 

@@ -19,12 +19,12 @@ from scipy.stats import norm
 from sklearn.ensemble import ExtraTreesRegressor, HistGradientBoostingRegressor, RandomForestRegressor
 from sklearn.preprocessing import StandardScaler
 
-ROOT = Path(__file__).resolve().parents[1]
 HERE = Path(__file__).resolve().parent
+ROOT = HERE.parent
 OUT = HERE / "results"
 FIG = OUT / "figures"
 RAW = HERE / "data" / "raw"
-sys.path.insert(0, str(ROOT / "src"))
+sys.path.insert(0, str(ROOT / "vol" / "src"))
 from sindy_core import stlsq
 
 
